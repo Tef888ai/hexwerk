@@ -58,6 +58,14 @@
   h2 { scroll-margin-top: 12px; }
   h2 .hoch { float: right; color: var(--grau); font-size: 12px; font-weight: 400; letter-spacing: 0; text-transform: none; text-decoration: none; }
   /* Abschnitt Maßgeschneiderte Lösung (Entwurf 02.12.2026) */
+  [hidden] { display: none !important; }
+  .suche { margin-bottom: 14px; max-width: 560px; }
+  .sr { position: absolute; left: -9999px; }
+  .suche input { width: 100%; background: var(--karte); border: 1px solid var(--blau); border-radius: 12px; padding: 12px 14px;
+                 color: var(--hell); font-size: 16px; font-family: inherit; }
+  .suche input::placeholder { color: var(--grau); }
+  .suche input:focus { outline: 2px solid var(--gruen); outline-offset: 1px; }
+  .treffer { color: var(--grau); font-size: 13px; margin-top: 6px; min-height: 1px; }
   .inhalt a.massbtn { background: var(--blau); border-color: var(--blau); color: #fff; font-weight: 700; }
   .massarbeit { display: flex; align-items: flex-start; gap: 14px; background: var(--karte); border: 1px solid var(--blau);
                 border-radius: 14px; padding: 16px; margin-bottom: 10px; }
@@ -77,6 +85,11 @@
     <img src="hw_logo.png" alt="HexWerk-Logo">
     <div><h1>Hex<span>Werk</span></h1><div class="unter">Fundstücke aus den Beiträgen – nach Nummer</div></div>
   </header>
+  <div class="suche" id="suche" hidden>
+    <label class="sr" for="suchfeld">Produkte suchen</label>
+    <input id="suchfeld" type="search" placeholder="Suchen, z. B. Geschenk, Malbuch, Trading" autocomplete="off">
+    <div class="treffer" id="treffer" role="status" aria-live="polite"></div>
+  </div>
   <nav id="inhalt" class="inhalt" aria-label="Inhalt"><a class="alle" href="https://tef888ai.github.io/">Alle Bücher →</a><a class="massbtn" href="#massgeschneiderte-loesung">Maßgeschneiderte Lösung</a><a href="#aus-den-trading-videos">TradingView</a><a href="#in-english-hexwerk-books">English books</a><a href="#en-espanol-hexwerk">Español</a><a href="#aktuell">Aktuell</a><a href="#geschenkideen">Geschenkideen</a><a href="#geschenkideen-fuer-kinder">Kinder &amp; Geschenke</a><a href="#malen-statt-bildschirm">Malbücher</a><a href="#fuer-trader">Trading</a><a href="#haushaltsbuch-2027">Haushaltsbuch</a><a href="#abschalten-ohne-handy">Mandalas</a><a href="#raetseln-statt-scrollen">Rätsel</a><a href="#fuer-ausbilder">Ausbilder (AEVO)</a><a href="#fuer-lehrer">Lehrer</a><a href="#werkzeuge">Higgsfield &amp; ElevenLabs</a><a href="#notfall-ausruestung">Notfall</a><a href="#fuer-betriebe">Betriebe (QM)</a></nav>
 
   <h2 id="massgeschneiderte-loesung">Maßgeschneiderte Lösung<a class="hoch" href="#inhalt">↑ nach oben</a></h2>
@@ -252,5 +265,38 @@
     <p>Diese Seite setzt keine Cookies und lädt keine fremden Inhalte. Sie liegt bei GitHub Pages (GitHub Inc., USA); GitHub verarbeitet beim Aufruf technisch nötige Daten wie deine IP-Adresse. Erst wenn du auf einen Link tippst, öffnet sich die jeweilige Seite (Amazon, Etsy, MQL5, TradingView, YouTube, PERSEN, Higgsfield, ElevenLabs oder Anker) – dort gelten deren Datenschutzhinweise.</p>
   </footer>
 </main>
+<script>
+(function () {
+  var box = document.getElementById('suche'), feld = document.getElementById('suchfeld'), meld = document.getElementById('treffer');
+  if (!box || !feld) return;
+  box.hidden = false;
+  function norm(s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ß/g, 'ss'); }
+  var teile = [].slice.call(document.querySelectorAll('main > h2, main > a.produkt'));
+  var gruppen = [], g = null;
+  teile.forEach(function (el) {
+    if (el.tagName === 'H2') { g = { h: el, karten: [] }; gruppen.push(g); }
+    else if (g) { el._s = norm(el.textContent + ' ' + g.h.textContent); g.karten.push(el); }
+  });
+  var inhalt = document.getElementById('inhalt');
+  var mass = document.querySelector('.massarbeit');
+  function filtern() {
+    var q = norm(feld.value).trim(), w = q ? q.split(/\s+/) : [], n = 0;
+    gruppen.forEach(function (gr) {
+      var sichtbar = 0;
+      gr.karten.forEach(function (k) {
+        var ok = w.every(function (x) { return k._s.indexOf(x) > -1; });
+        k.hidden = !ok;
+        if (ok) { n++; sichtbar++; }
+      });
+      gr.h.hidden = !!q && sichtbar === 0;
+    });
+    if (inhalt) inhalt.hidden = !!q;
+    if (mass) mass.hidden = !!q;
+    meld.textContent = !q ? '' : n ? n + ' Treffer' : 'Nichts gefunden. Probier zum Beispiel „Geschenk“, „Malbuch“ oder „Trading“.';
+  }
+  feld.addEventListener('input', filtern);
+  feld.addEventListener('keydown', function (e) { if (e.key === 'Escape') { feld.value = ''; filtern(); } });
+})();
+</script>
 </body>
 </html>
