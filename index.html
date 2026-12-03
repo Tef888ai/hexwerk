@@ -66,6 +66,13 @@
   .suche input::placeholder { color: var(--grau); }
   .suche input:focus { outline: 2px solid var(--gruen); outline-offset: 1px; }
   .treffer { color: var(--grau); font-size: 13px; margin-top: 6px; min-height: 1px; }
+  .inhalt a.amazonbtn { background: #ff9900; border-color: #ff9900; color: var(--navy); font-weight: 700; }
+  .massarbeit.amazon { border-color: #ff9900; }
+  .massarbeit.amazon .sym { background: linear-gradient(135deg, #ff9900, #ffc266); }
+  .massarbeit.amazon .knopf { background: #ff9900; }
+  .massreihe { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 16px; }
+  .massreihe section { display: flex; flex-direction: column; }
+  .massreihe .massarbeit { flex: 1; max-width: none; }
   .inhalt a.massbtn { background: var(--blau); border-color: var(--blau); color: #fff; font-weight: 700; }
   .massarbeit { display: flex; align-items: flex-start; gap: 14px; background: var(--karte); border: 1px solid var(--blau);
                 border-radius: 14px; padding: 16px; margin-bottom: 10px; }
@@ -90,8 +97,10 @@
     <input id="suchfeld" type="search" placeholder="Suchen, z. B. Geschenk, Malbuch, Trading" autocomplete="off">
     <div class="treffer" id="treffer" role="status" aria-live="polite"></div>
   </div>
-  <nav id="inhalt" class="inhalt" aria-label="Inhalt"><a class="alle" href="https://tef888ai.github.io/">Alle Bücher →</a><a class="massbtn" href="#massgeschneiderte-loesung">Maßgeschneiderte Lösung</a><a href="#aus-den-trading-videos">TradingView</a><a href="#in-english-hexwerk-books">English books</a><a href="#en-espanol-hexwerk">Español</a><a href="#aktuell">Aktuell</a><a href="#geschenkideen">Geschenkideen</a><a href="#geschenkideen-fuer-kinder">Kinder &amp; Geschenke</a><a href="#malen-statt-bildschirm">Malbücher</a><a href="#fuer-trader">Trading</a><a href="#haushaltsbuch-2027">Haushaltsbuch</a><a href="#abschalten-ohne-handy">Mandalas</a><a href="#raetseln-statt-scrollen">Rätsel</a><a href="#fuer-ausbilder">Ausbilder (AEVO)</a><a href="#fuer-lehrer">Lehrer</a><a href="#werkzeuge">Higgsfield &amp; ElevenLabs</a><a href="#notfall-ausruestung">Notfall</a><a href="#fuer-betriebe">Betriebe (QM)</a></nav>
+  <nav id="inhalt" class="inhalt" aria-label="Inhalt"><a class="alle" href="https://tef888ai.github.io/">Alle Bücher →</a><a class="massbtn" href="#massgeschneiderte-loesung">Maßgeschneiderte Lösung</a><a class="amazonbtn" href="#amazon-shop">Mein Amazon-Shop</a><a href="#aus-den-trading-videos">TradingView</a><a href="#in-english-hexwerk-books">English books</a><a href="#en-espanol-hexwerk">Español</a><a href="#aktuell">Aktuell</a><a href="#geschenkideen">Geschenkideen</a><a href="#geschenkideen-fuer-kinder">Kinder &amp; Geschenke</a><a href="#malen-statt-bildschirm">Malbücher</a><a href="#fuer-trader">Trading</a><a href="#haushaltsbuch-2027">Haushaltsbuch</a><a href="#abschalten-ohne-handy">Mandalas</a><a href="#raetseln-statt-scrollen">Rätsel</a><a href="#fuer-ausbilder">Ausbilder (AEVO)</a><a href="#fuer-lehrer">Lehrer</a><a href="#werkzeuge">Higgsfield &amp; ElevenLabs</a><a href="#notfall-ausruestung">Notfall</a><a href="#fuer-betriebe">Betriebe (QM)</a></nav>
 
+  <div class="massreihe" id="massreihe">
+  <section>
   <h2 id="massgeschneiderte-loesung">Maßgeschneiderte Lösung<a class="hoch" href="#inhalt">↑ nach oben</a></h2>
   <div class="massarbeit">
     <div class="sym"><svg viewBox="0 0 32 32" fill="none" stroke="#0b141e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 9 4 16l7 7"/><path d="M21 9l7 7-7 7"/><path d="M18 6l-4 20"/></svg></div>
@@ -100,8 +109,20 @@
       <a class="knopf" href="mailto:hexwerk.shop@proton.me?subject=Anfrage%20ma%C3%9Fgeschneiderte%20L%C3%B6sung">Anfrage schreiben</a>
     </div>
   </div>
+  </section>
+  <section>
+  <h2 id="amazon-shop">Mein Amazon-Shop<a class="hoch" href="#inhalt">↑ nach oben</a></h2>
+  <div class="massarbeit amazon">
+    <div class="sym"><svg viewBox="0 0 32 32" fill="none" stroke="#0b141e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11h18l-1.6 15H8.6z"/><path d="M12 14V9a4 4 0 0 1 8 0v5"/></svg></div>
+    <div>
+      <p>Alles an einem Ort: meine Bücher, Geschenkideen und die Fundstücke aus den Videos, sortiert in Listen.</p>
+      <a class="knopf" href="https://www.amazon.de/shop/trustedpro05f" rel="sponsored noopener" target="_blank">Zum Amazon-Shop*</a>
+    </div>
+  </div>
+  </section>
+  </div>
   <p class="hinweis"><b>Werbung:</b> Die mit * gekennzeichneten Links sind Werbung. <b>Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.</b> Links mit „HexWerk“ führen zu meinen eigenen Produkten.</p>
-  <p class="hinweis"><b>HexWerk überall:</b> <a href="https://tef888ai.github.io/">Startseite</a> · <a href="https://www.youtube.com/@HexWerk">YouTube</a> · <a href="https://www.tiktok.com/@hexwerk_official">TikTok</a> · <a href="https://www.instagram.com/hexwerk_/">Instagram</a> · <a href="https://de.pinterest.com/HexWerkShop/">Pinterest</a> · <a href="https://hexwerk.etsy.com">Etsy-Shop</a><br><b>Kontakt und Kooperationen:</b> <a href="mailto:hexwerk.shop@proton.me">hexwerk.shop@proton.me</a></p>
+  <p class="hinweis"><b>HexWerk überall:</b> <a href="https://tef888ai.github.io/">Startseite</a> · <a href="https://www.youtube.com/@HexWerk">YouTube</a> · <a href="https://www.tiktok.com/@hexwerk_official">TikTok</a> · <a href="https://www.instagram.com/hexwerk_/">Instagram</a> · <a href="https://de.pinterest.com/HexWerkShop/">Pinterest</a> · <a href="https://hexwerk.etsy.com">Etsy-Shop</a> · <a href="https://www.amazon.de/shop/trustedpro05f" rel="sponsored noopener" target="_blank">Amazon-Shop*</a><br><b>Kontakt und Kooperationen:</b> <a href="mailto:hexwerk.shop@proton.me">hexwerk.shop@proton.me</a></p>
   <h2 id="aus-den-trading-videos">Aus den Trading-Videos<a class="hoch" href="#inhalt">↑ nach oben</a></h2>
   <a class="produkt" href="https://de.tradingview.com/pricing/?aff_id=1173396&amp;aff_sub=linkseite" rel="sponsored noopener" target="_blank">
     <div class="bild"><img class="logo" src="bilder/logo_tradingview.svg" alt="" width="64" height="80"><span class="nr">TV</span></div><div><div class="name">TradingView*</div><div class="info">Charts, Preisalarme und Papierhandel im Browser</div></div><div class="pfeil">›</div></a>
@@ -128,6 +149,8 @@
   <a class="produkt" href="https://www.amazon.es/dp/B0HP8MR4VN" rel="noopener" target="_blank">
     <div class="bild"><img src="bilder/B0HP8MR4VN.jpg" alt="" width="64" height="80"><span class="nr lang">ES1</span></div><div><div class="eigen">HexWerk</div><div class="name">Agenda de gastos 2027</div><div class="info">Tapa blanda · a todo color · amazon.es</div></div><div class="pfeil">›</div></a>
   <h2 id="aktuell">Aktuell<a class="hoch" href="#inhalt">↑ nach oben</a></h2>
+  <a class="produkt" href="https://www.amazon.de/shop/trustedpro05f" rel="sponsored noopener" target="_blank">
+    <div class="bild"><img class="logo" src="hw_logo.png" alt="" width="64" height="80"><span class="nr lang">SHOP</span></div><div><div class="eigen">Anzeige</div><div class="name">Mein Amazon-Shop*</div><div class="info">Alles an einem Ort: meine Bücher, Geschenkideen und Fundstücke aus den Videos</div></div><div class="pfeil">›</div></a>
   <a class="produkt" href="https://www.amazon.de/shop/trustedpro05f/list/1XUR0VCYKLX9L" rel="sponsored noopener" target="_blank">
     <div class="bild"><img src="bilder/z_geschenk.svg" alt="" width="64" height="80"><span class="nr lang">XMAS</span></div><div><div class="eigen">Anzeige</div><div class="name">Weihnachtsgeschenke für Kinder*</div><div class="info">Meine Amazon-Liste · 12 Ideen: LEGO und DUPLO, Spiele, Adventskalender, Kuscheltier</div></div><div class="pfeil">›</div></a>
   <a class="produkt" href="https://www.etsy.com/de/listing/4606328622" rel="noopener" target="_blank">
@@ -278,7 +301,7 @@
     else if (g) { el._s = norm(el.textContent + ' ' + g.h.textContent); g.karten.push(el); }
   });
   var inhalt = document.getElementById('inhalt');
-  var mass = document.querySelector('.massarbeit');
+  var mass = document.getElementById('massreihe');
   function filtern() {
     var q = norm(feld.value).trim(), w = q ? q.split(/\s+/) : [], n = 0;
     gruppen.forEach(function (gr) {
