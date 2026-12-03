@@ -57,6 +57,18 @@
   .inhalt a.alle { background: var(--gruen); border-color: var(--gruen); color: var(--navy); font-weight: 700; }
   h2 { scroll-margin-top: 12px; }
   h2 .hoch { float: right; color: var(--grau); font-size: 12px; font-weight: 400; letter-spacing: 0; text-transform: none; text-decoration: none; }
+  /* Abschnitt Maßgeschneiderte Lösung (Entwurf 02.12.2026) */
+  .inhalt a.massbtn { background: var(--blau); border-color: var(--blau); color: #fff; font-weight: 700; }
+  .massarbeit { display: flex; align-items: flex-start; gap: 14px; background: var(--karte); border: 1px solid var(--blau);
+                border-radius: 14px; padding: 16px; margin-bottom: 10px; }
+  .massarbeit .sym { flex: 0 0 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, var(--blau), var(--gruen));
+                     display: flex; align-items: center; justify-content: center; }
+  .massarbeit .sym svg { width: 28px; height: 28px; }
+  .massarbeit p { font-size: 15px; line-height: 1.55; margin-bottom: 14px; overflow-wrap: anywhere; }
+  .massarbeit p a { color: var(--gruen); }
+  .massarbeit .knopf { display: inline-block; background: var(--gruen); color: var(--navy); font-weight: 800; font-size: 16px;
+                       border-radius: 999px; padding: 11px 22px; text-decoration: none; }
+  .massarbeit .knopf:active { transform: scale(0.98); }
 </style>
 </head>
 <body>
@@ -65,9 +77,17 @@
     <img src="hw_logo.png" alt="HexWerk-Logo">
     <div><h1>Hex<span>Werk</span></h1><div class="unter">Fundstücke aus den Beiträgen – nach Nummer</div></div>
   </header>
-  <nav id="inhalt" class="inhalt" aria-label="Inhalt"><a class="alle" href="https://tef888ai.github.io/">Alle Bücher →</a><a href="#aus-den-trading-videos">TradingView</a><a href="#in-english-hexwerk-books">English books</a><a href="#en-espanol-hexwerk">Español</a><a href="#aktuell">Aktuell</a><a href="#geschenkideen">Geschenkideen</a><a href="#geschenkideen-fuer-kinder">Kinder &amp; Geschenke</a><a href="#malen-statt-bildschirm">Malbücher</a><a href="#fuer-trader">Trading</a><a href="#haushaltsbuch-2027">Haushaltsbuch</a><a href="#abschalten-ohne-handy">Mandalas</a><a href="#raetseln-statt-scrollen">Rätsel</a><a href="#fuer-ausbilder">Ausbilder (AEVO)</a><a href="#fuer-lehrer">Lehrer</a><a href="#werkzeuge">Higgsfield &amp; ElevenLabs</a><a href="#notfall-ausruestung">Notfall</a><a href="#fuer-betriebe">Betriebe (QM)</a></nav>
+  <nav id="inhalt" class="inhalt" aria-label="Inhalt"><a class="alle" href="https://tef888ai.github.io/">Alle Bücher →</a><a class="massbtn" href="#massgeschneiderte-loesung">Maßgeschneiderte Lösung</a><a href="#aus-den-trading-videos">TradingView</a><a href="#in-english-hexwerk-books">English books</a><a href="#en-espanol-hexwerk">Español</a><a href="#aktuell">Aktuell</a><a href="#geschenkideen">Geschenkideen</a><a href="#geschenkideen-fuer-kinder">Kinder &amp; Geschenke</a><a href="#malen-statt-bildschirm">Malbücher</a><a href="#fuer-trader">Trading</a><a href="#haushaltsbuch-2027">Haushaltsbuch</a><a href="#abschalten-ohne-handy">Mandalas</a><a href="#raetseln-statt-scrollen">Rätsel</a><a href="#fuer-ausbilder">Ausbilder (AEVO)</a><a href="#fuer-lehrer">Lehrer</a><a href="#werkzeuge">Higgsfield &amp; ElevenLabs</a><a href="#notfall-ausruestung">Notfall</a><a href="#fuer-betriebe">Betriebe (QM)</a></nav>
 
-  <p class="hinweis"><b>Werbung:</b> Die mit * gekennzeichneten Links sind Affiliate-Links. Kaufst du darüber ein, bekomme ich eine kleine Provision – für dich kostet es nichts extra. <b>Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.</b> Links mit „HexWerk“ führen zu meinen eigenen Produkten.</p>
+  <h2 id="massgeschneiderte-loesung">Maßgeschneiderte Lösung<a class="hoch" href="#inhalt">↑ nach oben</a></h2>
+  <div class="massarbeit">
+    <div class="sym"><svg viewBox="0 0 32 32" fill="none" stroke="#0b141e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 9 4 16l7 7"/><path d="M21 9l7 7-7 7"/><path d="M18 6l-4 20"/></svg></div>
+    <div>
+      <p>Maßgeschneidert für dich: HexWerk entwickelt Programme, Excel-Lösungen, Trading-Bots (EAs), Indikatoren und Automatisierungen genau nach deinen Wünschen. Sag, was du brauchst: <a href="mailto:hexwerk.shop@proton.me?subject=Anfrage%20ma%C3%9Fgeschneiderte%20L%C3%B6sung">hexwerk.shop@proton.me</a></p>
+      <a class="knopf" href="mailto:hexwerk.shop@proton.me?subject=Anfrage%20ma%C3%9Fgeschneiderte%20L%C3%B6sung">Anfrage schreiben</a>
+    </div>
+  </div>
+  <p class="hinweis"><b>Werbung:</b> Die mit * gekennzeichneten Links sind Werbung. <b>Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.</b> Links mit „HexWerk“ führen zu meinen eigenen Produkten.</p>
   <p class="hinweis"><b>HexWerk überall:</b> <a href="https://tef888ai.github.io/">Startseite</a> · <a href="https://www.youtube.com/@HexWerk">YouTube</a> · <a href="https://www.tiktok.com/@hexwerk_official">TikTok</a> · <a href="https://www.instagram.com/hexwerk_/">Instagram</a> · <a href="https://de.pinterest.com/HexWerkShop/">Pinterest</a> · <a href="https://hexwerk.etsy.com">Etsy-Shop</a><br><b>Kontakt und Kooperationen:</b> <a href="mailto:hexwerk.shop@proton.me">hexwerk.shop@proton.me</a></p>
   <h2 id="aus-den-trading-videos">Aus den Trading-Videos<a class="hoch" href="#inhalt">↑ nach oben</a></h2>
   <a class="produkt" href="https://de.tradingview.com/pricing/?aff_id=1173396&amp;aff_sub=linkseite" rel="sponsored noopener" target="_blank">
